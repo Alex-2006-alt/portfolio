@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Next-Level 3D Portfolio</title>
+    <meta name="description" content="Interactive 3D Portfolio Developer">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <!-- Three.js (using ES modules via import map) -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <nav class="navbar">
+        <div class="logo">Samiran<span>.dev</span></div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">Story</a></li>
+            <li><a href="#contact" class="btn">Contact</a></li>
+            <li><button id="term-toggle" class="btn-outline" style="padding: 0.4rem 1rem; font-size: 0.8rem;">[Terminal]</button></li>
+        </ul>
+    </nav>
+
+    <div id="canvas-container"></div>
+
+    <main class="content">
+        <section id="home" class="landing">
+            <h1 class="hero-title gsap-reveal">Hi, I'm <span class="highlight">Samiran</span></h1>
+            <p class="hero-subtitle gsap-reveal">I build AI-powered web apps that solve real problems</p>
+            <div class="hero-actions gsap-reveal">
+                <a href="#projects" class="btn">View Projects</a>
+                <a href="#" class="btn-outline">Download Resume</a>
+            </div>
+            <p class="instruction gsap-reveal delay">Drag to rotate • Scroll to zoom • Click objects</p>
+        </section>
+
+        <section id="projects" class="projects-section">
+            <div id="project-details" class="hidden fullscreen-modal">
+                <div class="modal-content">
+                    <button id="close-project" class="btn-icon-close">×</button>
+                    <div class="project-grid">
+                        <div class="project-media">
+                            <div class="media-placeholder">
+                                <span>Demo Preview / GIF</span>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <div class="tech-badges" id="project-badges"></div>
+                            <h3 id="project-title">Project Title</h3>
+                            
+                            <div class="problem-solution">
+                                <p><strong>Problem:</strong> <span id="project-problem">...</span></p>
+                                <p><strong>Solution:</strong> <span id="project-desc">...</span></p>
+                            </div>
+
+                            <div class="project-actions">
+                                <a href="#" id="project-demo" class="btn" target="_blank">Live Demo</a>
+                                <a href="#" id="project-github" class="btn-outline" target="_blank">GitHub Code</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section (Story Style) -->
+        <section id="about" class="about-section">
+            <div class="story-container gsap-reveal">
+                <h2 class="section-title">My <span class="highlight">Journey</span></h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="dot"></div>
+                        <p class="story-text">Started coding by tweaking game scripts and realizing I could build my own worlds.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="dot"></div>
+                        <p class="story-text">Built 10+ projects focusing on complex web architectures and 3D interactions.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="dot"></div>
+                        <p class="story-text">Now focused on crafting <strong>AI-powered</strong> interfaces that feel like magic.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="skills-section">
+            <div class="skills-container gsap-reveal">
+                <h2 class="section-title">Core <span class="highlight">Arsenal</span></h2>
+                <div class="skills-grid">
+                    <div class="skill-pill">React & Next.js</div>
+                    <div class="skill-pill">Three.js & WebGL</div>
+                    <div class="skill-pill">Node.js & AI APIs</div>
+                    <div class="skill-pill">Tailwind & GSAP</div>
+                    <div class="skill-pill">Python & ML</div>
+                </div>
+                <p class="instruction" style="margin-top: 2rem;">Hover to charge • Click to filter projects</p>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section">
+            <div class="glass-card gsap-reveal">
+                <h2>Let's build something <span class="highlight">epic.</span></h2>
+                <p>Always open to exciting hackathons, AI projects, and visionary ideas.</p>
+                <div class="social-links">
+                    <a href="#" class="btn">Email Me</a>
+                    <a href="#" class="btn-outline">GitHub</a>
+                    <a href="#" class="btn-outline">LinkedIn</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Floating Tooltip for Tech Stack -->
+    <div id="tech-tooltip" class="hidden">
+        <span id="tooltip-text">React • Node.js</span>
+    </div>
+
+    <!-- AI Chat AMA -->
+    <button id="ai-chat-btn">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+    </button>
+    
+    <div id="ai-chat-window" class="hidden">
+        <div class="chat-header">
+            <h4>Ask AI Samiran</h4>
+            <button id="close-chat">×</button>
+        </div>
+        <div class="chat-body" id="chat-body">
+            <div class="msg ai">Hi! I'm Samiran's AI assistant. Ask me anything!</div>
+            <div class="chat-suggestions">
+                <button class="suggestion-chip">Tell me about your projects</button>
+                <button class="suggestion-chip">What tech do you use?</button>
+            </div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Ask a question..." />
+            <button id="send-chat">↑</button>
+        </div>
+    </div>
+
+    <!-- Terminal Mode Overlay -->
+    <div id="terminal-overlay" class="hidden">
+        <div class="term-header">
+            <span>samiran@neural-os: ~</span>
+            <button id="close-term">×</button>
+        </div>
+        <div class="term-body" id="term-body">
+            <div>Welcome to SamiranOS v1.0. Type 'help' to see available commands.</div>
+            <div class="term-line"><span class="prompt">guest@portfolio:~$</span> <span class="term-input-wrapper"><input type="text" id="term-input" autocomplete="off" autofocus/></span></div>
+        </div>
+    </div>
+
+    <script type="module" src="js/script.js"></script>
+</body>
+</html>
